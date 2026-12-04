@@ -6,6 +6,10 @@
     <title>{% block title %}Our Lady of Mount Carmel Traditional Catholic Church | CMRI Harrodsburg{% endblock %}</title>
     <meta name="description" content="{% block meta_description %}CMRI Our Lady of Mount Carmel Traditional Catholic Church in Harrodsburg, KY. Dedicated to preserving the traditional Catholic faith. Find Mass locations and contact information.{% endblock %}">
     
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/favicon.png') }}">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='images/favicon.png') }}">
+    
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,7 +48,7 @@
             <!-- Navigation Links -->
             <div class="nav-menu" id="nav-menu">
                 <a href="{{ url_for('home') }}" class="nav-link {% if request.endpoint == 'home' %}active{% endif %}">Home</a>
-                <a href="#donate" class="nav-link">Donate</a>
+                <a href="{{ url_for('donate') }}" class="nav-link {% if request.endpoint == 'donate' %}active{% endif %}">Donate</a>
                 <a href="{{ url_for('contact') }}" class="nav-link {% if request.endpoint == 'contact' %}active{% endif %}">Contact</a>
                 <a href="#newsletters" class="nav-link">Newsletters</a>
                 <a href="#mass-times" class="nav-link">Mass times</a>

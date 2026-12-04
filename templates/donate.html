@@ -1,0 +1,239 @@
+{% extends "base.html" %}
+
+{% block title %}Donate | Our Lady of Mount Carmel Traditional Catholic Church{% endblock %}
+
+{% block meta_description %}Support Our Lady of Mount Carmel Traditional Catholic Church in Harrodsburg, KY. Make a secure one-time or monthly donation.{% endblock %}
+
+{% block content %}
+<section class="donation-section">
+    <!-- Main Header matching wireframe -->
+    <h1 class="donation-main-title">Donate:</h1>
+
+    <!-- Donation Wireframe Card -->
+    <div class="donation-card">
+        <form id="donation-form" onsubmit="return false;">
+            <!-- One-time vs Monthly Toggle -->
+            <div class="donation-toggle-group" role="group" aria-label="Donation frequency">
+                <button type="button" class="toggle-btn active" id="btn-one-time" data-frequency="one-time">One-time</button>
+                <button type="button" class="toggle-btn" id="btn-monthly" data-frequency="monthly">Monthly</button>
+            </div>
+
+            <!-- Instruction Subtitle -->
+            <p class="donation-instruction">
+                Choose an amount to donate <strong id="frequency-label">one-time</strong>
+            </p>
+
+            <!-- Preset Amount Grid -->
+            <div class="preset-amount-grid">
+                <button type="button" class="preset-btn" data-amount="5">$5</button>
+                <button type="button" class="preset-btn" data-amount="10">$10</button>
+                <button type="button" class="preset-btn" data-amount="15">$15</button>
+                <button type="button" class="preset-btn" data-amount="20">$20</button>
+                <button type="button" class="preset-btn" data-amount="25">$25</button>
+                <button type="button" class="preset-btn" data-amount="30">$30</button>
+            </div>
+
+            <!-- Custom Amount Input -->
+            <div class="custom-amount-container">
+                <span class="custom-currency-symbol">$</span>
+                <input 
+                    type="number" 
+                    id="custom-amount-input" 
+                    class="custom-amount-field" 
+                    placeholder="Custom amount" 
+                    min="1" 
+                    step="any"
+                    aria-label="Custom amount in dollars"
+                >
+            </div>
+
+            <!-- Personal Info Subtitle -->
+            <div class="personal-info-header">Personal info:</div>
+
+            <!-- Name Input -->
+            <div class="form-field-group">
+                <input 
+                    type="text" 
+                    id="donor-name" 
+                    class="donation-input-field" 
+                    placeholder="Name" 
+                    autocomplete="name"
+                    aria-label="Full Name"
+                >
+            </div>
+
+            <!-- Email Input -->
+            <div class="form-field-group">
+                <input 
+                    type="email" 
+                    id="donor-email" 
+                    class="donation-input-field" 
+                    placeholder="Email" 
+                    autocomplete="email"
+                    aria-label="Email address"
+                >
+            </div>
+
+            <!-- Message Area -->
+            <div class="form-field-group">
+                <textarea 
+                    id="donor-message" 
+                    class="donation-textarea-field" 
+                    placeholder="Message (optional)" 
+                    rows="4"
+                    aria-label="Optional message or intention"
+                ></textarea>
+            </div>
+
+            <!-- Donorbox Secure Payment Slot -->
+            <div class="paypal-slot-container" id="paypal-slot-container">
+                <div class="paypal-slot-content" id="paypal-slot-content">
+                    <div class="paypal-slot-badge">
+                        <i class="fa fa-lock paypal-icon"></i>
+                        <span class="paypal-slot-title">Secure Checkout via Donorbox</span>
+                    </div>
+                    <p class="paypal-slot-note">
+                        Accepts Credit/Debit Cards, Apple Pay, and PayPal securely.
+                    </p>
+                    <a 
+                        href="https://donorbox.org/online-contributions-984746" 
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        class="paypal-action-button" 
+                        id="paypal-action-button"
+                    >
+                        <i class="fa fa-heart"></i> Donate via Donorbox
+                    </a>
+                </div>
+            </div>
+
+            <!-- Donate Button inside card matching wireframe -->
+            <button type="button" class="donation-submit-button" id="donate-submit-btn">
+                Donate
+            </button>
+
+            <!-- Thank you footer note inside card -->
+            <p class="donation-card-footer-text">Thank you for your support!</p>
+        </form>
+    </div>
+
+    <!-- Secondary Send Button below card matching wireframe -->
+    <div class="donation-secondary-container">
+        <button type="button" class="donation-send-button" id="send-secondary-btn">
+            Send
+        </button>
+    </div>
+
+    <!-- Security & PCI Compliance assurance for parishioners -->
+    <aside class="donation-security-badges">
+        <div class="security-badge-item">
+            <i class="fa fa-shield-alt security-icon"></i>
+            <span>256-Bit SSL Encrypted & PCI-Compliant Processing</span>
+        </div>
+        <div class="security-badge-item">
+            <i class="fa fa-credit-card security-icon"></i>
+            <span>All Major Credit Cards, Apple Pay & PayPal Accepted</span>
+        </div>
+    </aside>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const DONORBOX_BASE_URL = 'https://donorbox.org/online-contributions-984746';
+
+    const btnOneTime = document.getElementById('btn-one-time');
+    const btnMonthly = document.getElementById('btn-monthly');
+    const frequencyLabel = document.getElementById('frequency-label');
+    const presetBtns = document.querySelectorAll('.preset-btn');
+    const customAmountInput = document.getElementById('custom-amount-input');
+    const donateSubmitBtn = document.getElementById('donate-submit-btn');
+    const sendSecondaryBtn = document.getElementById('send-secondary-btn');
+    const paypalActionButton = document.getElementById('paypal-action-button');
+
+    let currentFrequency = 'one-time';
+    let selectedAmount = null;
+
+    function buildDonorboxUrl() {
+        const amount = customAmountInput.value.trim() || selectedAmount;
+        const params = new URLSearchParams();
+        if (amount && parseFloat(amount) > 0) {
+            params.set('amount', amount);
+        }
+        if (currentFrequency === 'monthly') {
+            params.set('default_interval', 'm');
+        }
+        const query = params.toString();
+        return query ? `${DONORBOX_BASE_URL}?${query}` : DONORBOX_BASE_URL;
+    }
+
+    function syncActionLink() {
+        if (paypalActionButton) {
+            paypalActionButton.setAttribute('href', buildDonorboxUrl());
+        }
+    }
+
+    // Toggle Frequency (One-time vs Monthly)
+    function setFrequency(freq) {
+        currentFrequency = freq;
+        if (freq === 'one-time') {
+            btnOneTime.classList.add('active');
+            btnMonthly.classList.remove('active');
+            frequencyLabel.textContent = 'one-time';
+        } else {
+            btnMonthly.classList.add('active');
+            btnOneTime.classList.remove('active');
+            frequencyLabel.textContent = 'monthly';
+        }
+        syncActionLink();
+    }
+
+    btnOneTime.addEventListener('click', () => setFrequency('one-time'));
+    btnMonthly.addEventListener('click', () => setFrequency('monthly'));
+
+    // Preset Amount Selection
+    presetBtns.forEach(btn => {
+        btn.addEventListener('click', function () {
+            presetBtns.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            selectedAmount = this.getAttribute('data-amount');
+            customAmountInput.value = '';
+            syncActionLink();
+        });
+    });
+
+    // Custom Amount Input overrides presets
+    customAmountInput.addEventListener('input', function () {
+        if (this.value) {
+            presetBtns.forEach(b => b.classList.remove('active'));
+            selectedAmount = this.value;
+        } else {
+            selectedAmount = null;
+        }
+        syncActionLink();
+    });
+
+    // Handle Donation Submission / Trigger
+    function handleDonateClick() {
+        const amount = customAmountInput.value.trim() || selectedAmount;
+
+        if (!amount || parseFloat(amount) <= 0) {
+            alert('Please select or enter a donation amount.');
+            customAmountInput.focus();
+            return;
+        }
+
+        window.open(buildDonorboxUrl(), '_blank', 'noopener,noreferrer');
+    }
+
+    if (donateSubmitBtn) {
+        donateSubmitBtn.addEventListener('click', handleDonateClick);
+    }
+
+    if (sendSecondaryBtn) {
+        sendSecondaryBtn.addEventListener('click', handleDonateClick);
+    }
+});
+</script>
+{% endblock %}

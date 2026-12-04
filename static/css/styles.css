@@ -2534,6 +2534,401 @@ body.maps-page-body .content-container {
     margin-top: 0.75rem;
 }
 
+/* ==========================================================================
+   DONATION PAGE STYLES (WIREFRAME IMPLEMENTATION)
+   ========================================================================== */
+.donation-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3rem 1.5rem 4rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.donation-main-title {
+    font-family: var(--font-heading);
+    font-size: 2.75rem;
+    color: var(--text-heading);
+    margin-bottom: 2rem;
+    text-align: center;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* Card Container matching wireframe */
+.donorbox-embed-wrapper {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+}
+
+.donorbox-embed-wrapper dbox-widget {
+    width: 100%;
+    display: block;
+}
+
+.donation-card {
+    background-color: #d1d5db; /* Light gray neutral wireframe canvas */
+    border-radius: 16px;
+    padding: 2.25rem 2.5rem;
+    width: 100%;
+    max-width: 480px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+    border: 1px solid #cbd5e1;
+    transition: var(--transition-smooth);
+}
+
+.donation-card:hover {
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+/* Frequency Toggle: One-time vs Monthly */
+.donation-toggle-group {
+    display: flex;
+    background-color: #9ca3af;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+    border: 1px solid #94a3b8;
+}
+
+.donation-toggle-group .toggle-btn {
+    flex: 1;
+    padding: 0.85rem 1rem;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    background: transparent;
+    color: #374151;
+    transition: var(--transition-smooth);
+    text-align: center;
+}
+
+.donation-toggle-group .toggle-btn.active {
+    background-color: #4b5563; /* Darker charcoal/slate matching wireframe */
+    color: #ffffff;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.donation-toggle-group .toggle-btn:hover:not(.active) {
+    background-color: #adb5bd;
+}
+
+/* Instruction Text */
+.donation-instruction {
+    text-align: center;
+    color: #374151;
+    font-size: 0.95rem;
+    margin-bottom: 1.25rem;
+}
+
+.donation-instruction strong {
+    font-weight: 700;
+}
+
+/* Preset Amount Grid (3 columns, 2 rows) */
+.preset-amount-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.preset-btn {
+    background-color: #ffffff;
+    color: #1f2937;
+    border: 1.5px solid transparent;
+    border-radius: 8px;
+    padding: 0.9rem 0.5rem;
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: var(--transition-smooth);
+    text-align: center;
+}
+
+.preset-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-color: #94a3b8;
+}
+
+.preset-btn.active {
+    background-color: #374151;
+    color: #ffffff;
+    border-color: #1f2937;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Custom Amount Box */
+.custom-amount-container {
+    position: relative;
+    background-color: #ffffff;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.custom-currency-symbol {
+    padding-left: 1rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #4b5563;
+}
+
+.custom-amount-field {
+    width: 100%;
+    padding: 0.85rem 1rem 0.85rem 0.35rem;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #1f2937;
+    text-align: center;
+}
+
+.custom-amount-field::placeholder {
+    color: #6b7280;
+    text-align: center;
+}
+
+.custom-amount-container:focus-within {
+    border-color: #4b5563;
+    box-shadow: 0 0 0 2px rgba(75, 85, 99, 0.2);
+}
+
+/* Personal Info Header */
+.personal-info-header {
+    font-style: italic;
+    color: #374151;
+    font-size: 1rem;
+    margin-bottom: 0.65rem;
+    text-align: center;
+}
+
+/* Form Input Fields */
+.form-field-group {
+    margin-bottom: 0.75rem;
+}
+
+.donation-input-field {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    background-color: #ffffff;
+    border: 1.5px solid #4b5563;
+    border-radius: 4px;
+    color: #1f2937;
+    outline: none;
+    transition: var(--transition-smooth);
+}
+
+.donation-input-field:focus {
+    border-color: #111827;
+    box-shadow: 0 0 0 2px rgba(17, 24, 39, 0.15);
+}
+
+.donation-textarea-field {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    background-color: #ffffff;
+    border: 1.5px solid #4b5563;
+    border-radius: 4px;
+    color: #1f2937;
+    outline: none;
+    resize: vertical;
+    transition: var(--transition-smooth);
+}
+
+.donation-textarea-field:focus {
+    border-color: #111827;
+    box-shadow: 0 0 0 2px rgba(17, 24, 39, 0.15);
+}
+
+/* PayPal / Secure Payment Integration Slot */
+.paypal-slot-container {
+    margin: 1.25rem 0;
+    padding: 1rem;
+    background-color: #f8fafc;
+    border: 1.5px dashed #94a3b8;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.paypal-slot-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+}
+
+.paypal-slot-badge .paypal-icon {
+    font-size: 1.25rem;
+    color: #003087;
+}
+
+.paypal-slot-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.paypal-slot-note {
+    font-size: 0.8rem;
+    color: #64748b;
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+}
+
+.paypal-action-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, #0070ba 0%, #003087 100%);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.6rem 1.25rem;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: var(--transition-smooth);
+}
+
+.paypal-action-button:hover {
+    background: linear-gradient(135deg, #005ea6 0%, #00256c 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 48, 135, 0.25);
+    color: #ffffff;
+}
+
+/* Donate Button */
+.donation-submit-button {
+    width: 100%;
+    padding: 0.9rem;
+    background-color: #374151;
+    color: #ffffff;
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    margin-top: 0.5rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+}
+
+.donation-submit-button:hover {
+    background-color: #1f2937;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+}
+
+.donation-submit-button:active {
+    transform: translateY(0);
+}
+
+/* Footer text inside card */
+.donation-card-footer-text {
+    text-align: center;
+    color: #374151;
+    font-size: 1.05rem;
+    margin-top: 1rem;
+    font-weight: 500;
+}
+
+/* Send Secondary Button Below Card matching wireframe */
+.donation-secondary-container {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.donation-send-button {
+    background-color: #374151;
+    color: #ffffff;
+    padding: 0.85rem 3.5rem;
+    border: none;
+    border-radius: 6px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    transition: var(--transition-smooth);
+}
+
+.donation-send-button:hover {
+    background-color: #1f2937;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+}
+
+/* Trust / Security Badges */
+.donation-security-badges {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.75rem;
+    margin-top: 2.5rem;
+    padding: 1rem 1.5rem;
+    background-color: var(--bg-white);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    box-shadow: var(--card-shadow);
+}
+
+.security-badge-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.security-badge-item .security-icon {
+    color: var(--accent-color);
+    font-size: 1.1rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 520px) {
+    .donation-card {
+        padding: 1.75rem 1.25rem;
+    }
+    
+    .preset-amount-grid {
+        gap: 0.5rem;
+    }
+    
+    .preset-btn {
+        padding: 0.75rem 0.25rem;
+        font-size: 1.05rem;
+    }
+    
+    .donation-main-title {
+        font-size: 2.25rem;
+    }
+}
+
+
 
 
 
