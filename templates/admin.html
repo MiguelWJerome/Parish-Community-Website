@@ -105,6 +105,13 @@
 
 {% block scripts %}
 <script>
+// Prevent browser Back/Forward cache (bfcache) from restoring /admin
+window.addEventListener('pageshow', (event) => {
+    if (event.persisted) {
+        window.location.replace("{{ url_for('home') }}");
+    }
+});
+
 document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.admin-under-construction').forEach((btn) => {
         btn.addEventListener('click', () => {

@@ -449,8 +449,20 @@ document.addEventListener('DOMContentLoaded', () => {
                     });
                     const data = await response.json().catch(() => ({}));
 
-                    if (response.ok && data.status === 'ok') {
-                        window.location.href = data.redirect || '/admin';
+                    if (response.ok && data.status === 'ok' && data.entry_token) {
+                        const postForm = document.createElement('form');
+                        postForm.method = 'POST';
+                        postForm.action = data.redirect || '/admin';
+                        postForm.style.display = 'none';
+
+                        const tokenField = document.createElement('input');
+                        tokenField.type = 'hidden';
+                        tokenField.name = 'entry_token';
+                        tokenField.value = data.entry_token;
+                        postForm.appendChild(tokenField);
+
+                        document.body.appendChild(postForm);
+                        postForm.submit();
                         return;
                     }
 

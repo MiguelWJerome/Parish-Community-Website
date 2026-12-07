@@ -3,6 +3,7 @@ import hmac
 import json
 import os
 import re
+import secrets
 import smtplib
 import sqlite3
 import threading
@@ -13,7 +14,7 @@ from email.message import EmailMessage
 from urllib.parse import quote
 
 from bs4 import BeautifulSoup
-from flask import Flask, jsonify, redirect, render_template, request, session, url_for
+from flask import Flask, jsonify, make_response, redirect, render_template, request, session, url_for
 
 import website_config as cfg
 
@@ -219,8 +220,14 @@ def api_portal_login():
         cursor.execute("DELETE FROM login_attempts WHERE ip = ?", (client_ip,))
         conn.commit()
         conn.close()
+        entry_token = secrets.token_urlsafe(32)
         session['portal_authenticated'] = True
-        return jsonify({'status': 'ok', 'redirect': url_for('admin')}), 200
+        session['portal_entry_token'] = entry_token
+        return jsonify({
+            'status': 'ok',
+            'redirect': url_for('admin'),
+            'entry_token': entry_token
+        }), 200
 
     # Handle failed attempt
     if failed_count == 0:
@@ -262,16 +269,28 @@ def api_portal_login():
     }), 401
 
 
-@app.route('/admin')
+@app.route('/admin', methods=['POST'])
 def admin():
-    if not session.get('portal_authenticated'):
+    expected_token = session.pop('portal_entry_token', None)
+    submitted_token = request.form.get('entry_token', '')
+    if (
+        not session.get('portal_authenticated')
+        or not expected_token
+        or not hmac.compare_digest(submitted_token, expected_token)
+    ):
         return redirect(url_for('home'))
-    return render_template('admin.html')
+
+    resp = make_response(render_template('admin.html'))
+    resp.headers['Cache-Control'] = 'no-store, no-cache, must-revalidate, max-age=0, private'
+    resp.headers['Pragma'] = 'no-cache'
+    resp.headers['Expires'] = '0'
+    return resp
 
 
 @app.route('/admin/logout')
 def admin_logout():
     session.pop('portal_authenticated', None)
+    session.pop('portal_entry_token', None)
     return redirect(url_for('home'))
 
 
