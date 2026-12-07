@@ -324,15 +324,35 @@ document.addEventListener('DOMContentLoaded', () => {
                         <h3 class="modal-heading">Admin Portal</h3>
                         <p class="admin-modal-subtitle">Enter the administrator password to continue.</p>
                         <form id="admin-portal-login-form" class="admin-modal-form" novalidate>
-                            <input
-                                type="password"
-                                id="admin-portal-password-input"
-                                class="admin-modal-input"
-                                placeholder="Password"
-                                autocomplete="current-password"
-                                aria-label="Admin Portal Password"
-                                required
-                            >
+                            <div class="admin-input-wrapper">
+                                <input
+                                    type="password"
+                                    id="admin-portal-password-input"
+                                    class="admin-modal-input"
+                                    placeholder="Password"
+                                    autocomplete="current-password"
+                                    aria-label="Admin Portal Password"
+                                    required
+                                >
+                                <button
+                                    type="button"
+                                    id="admin-password-toggle-btn"
+                                    class="admin-password-toggle"
+                                    aria-label="Show password"
+                                    title="Show password"
+                                >
+                                    <svg class="eye-icon-open" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                                        <path fill="currentColor" d="M12 5C6.5 5 2 8.7 0.7 12c1.3 3.3 5.8 7 11.3 7s10-3.7 11.3-7C22 8.7 17.5 5 12 5zm0 11.5c-2.5 0-4.5-2-4.5-4.5S9.5 7.5 12 7.5s4.5 2 4.5 4.5-2 4.5-4.5 4.5z"/>
+                                        <path fill="currentColor" d="M12 9.2a2.8 2.8 0 1 0 2.8 2.8 1.2 1.2 0 0 1-1.6-1.6A2.8 2.8 0 0 0 12 9.2z"/>
+                                    </svg>
+                                    <svg class="eye-icon-closed" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" hidden>
+                                        <path fill="currentColor" d="M12 5C6.5 5 2 8.7 0.7 12c1.3 3.3 5.8 7 11.3 7s10-3.7 11.3-7C22 8.7 17.5 5 12 5zm0 11.5c-2.5 0-4.5-2-4.5-4.5S9.5 7.5 12 7.5s4.5 2 4.5 4.5-2 4.5-4.5 4.5z"/>
+                                        <path fill="currentColor" d="M12 9.2a2.8 2.8 0 1 0 2.8 2.8 1.2 1.2 0 0 1-1.6-1.6A2.8 2.8 0 0 0 12 9.2z"/>
+                                        <path stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" d="M3.5 3.5l17 17"/>
+                                        <path stroke="currentColor" stroke-width="2.1" stroke-linecap="round" d="M3.5 3.5l17 17"/>
+                                    </svg>
+                                </button>
+                            </div>
                             <p id="admin-portal-error" class="admin-modal-error" hidden></p>
                             <button type="submit" id="admin-portal-submit-btn" class="admin-modal-submit">
                                 Enter Portal
@@ -348,8 +368,21 @@ document.addEventListener('DOMContentLoaded', () => {
         const modalBox = document.getElementById('admin-modal-box');
         const loginForm = document.getElementById('admin-portal-login-form');
         const passwordInput = document.getElementById('admin-portal-password-input');
+        const passwordToggleBtn = document.getElementById('admin-password-toggle-btn');
+        const eyeIconOpen = passwordToggleBtn ? passwordToggleBtn.querySelector('.eye-icon-open') : null;
+        const eyeIconClosed = passwordToggleBtn ? passwordToggleBtn.querySelector('.eye-icon-closed') : null;
         const errorLabel = document.getElementById('admin-portal-error');
         const submitBtn = document.getElementById('admin-portal-submit-btn');
+
+        function setPasswordVisible(visible) {
+            if (!passwordInput || !passwordToggleBtn) return;
+            passwordInput.type = visible ? 'text' : 'password';
+            if (eyeIconOpen) eyeIconOpen.hidden = visible;
+            if (eyeIconClosed) eyeIconClosed.hidden = !visible;
+            const label = visible ? 'Hide password' : 'Show password';
+            passwordToggleBtn.setAttribute('aria-label', label);
+            passwordToggleBtn.setAttribute('title', label);
+        }
 
         function openAdminModal() {
             if (errorLabel) {
@@ -359,9 +392,18 @@ document.addEventListener('DOMContentLoaded', () => {
             if (passwordInput) {
                 passwordInput.value = '';
             }
+            setPasswordVisible(false);
             modalOverlay.classList.add('active');
             modalOverlay.setAttribute('aria-hidden', 'false');
             setTimeout(() => passwordInput && passwordInput.focus(), 100);
+        }
+
+        if (passwordToggleBtn) {
+            passwordToggleBtn.addEventListener('click', () => {
+                const isCurrentlyHidden = passwordInput && passwordInput.type === 'password';
+                setPasswordVisible(isCurrentlyHidden);
+                if (passwordInput) passwordInput.focus();
+            });
         }
 
         function closeAdminModal() {

@@ -3015,9 +3015,16 @@ body.maps-page-body .content-container {
     gap: 0.65rem;
 }
 
+.admin-input-wrapper {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
 .admin-modal-input {
     width: 100%;
-    padding: 0.8rem 1rem;
+    padding: 0.8rem 2.75rem 0.8rem 1rem;
     font-family: var(--font-body);
     font-size: 0.98rem;
     color: var(--text-dark);
@@ -3026,6 +3033,30 @@ body.maps-page-body .content-container {
     border-radius: 8px;
     outline: none;
     transition: var(--transition-smooth);
+}
+
+.admin-password-toggle {
+    position: absolute;
+    right: 0.55rem;
+    background: transparent;
+    border: none;
+    padding: 0.35rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #4b5563;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: var(--transition-smooth);
+}
+
+.admin-password-toggle:hover {
+    color: var(--primary-color);
+    background-color: var(--primary-subtle);
+}
+
+.admin-password-toggle svg[hidden] {
+    display: none;
 }
 
 .admin-modal-input:focus {
