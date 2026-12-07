@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}Administrator Portal | Our Lady of Mount Carmel{% endblock %}
+
+{% block meta_description %}Administrator Portal for Our Lady of Mount Carmel Traditional Catholic Church.{% endblock %}
+
+{% block content %}
+<section class="admin-portal-wrapper">
+    <!-- Left Sidebar (ADMIN MENU) -->
+    <aside class="admin-sidebar" aria-label="Admin navigation">
+        <div class="admin-sidebar-header">
+            <span class="admin-menu-title">ADMIN MENU</span>
+            <span class="admin-fleuron"><i class="fa fa-spa"></i></span>
+        </div>
+
+        <nav class="admin-sidebar-nav">
+            <button type="button" class="admin-nav-item active" data-section="dashboard">
+                <i class="fa fa-home"></i>
+                <span>Dashboard</span>
+            </button>
+            <button type="button" class="admin-nav-item admin-under-construction" data-page-name="Newsletters">
+                <i class="fa fa-newspaper"></i>
+                <span>Newsletters</span>
+            </button>
+            <button type="button" class="admin-nav-item admin-under-construction" data-page-name="Photo Gallery">
+                <i class="fa fa-images"></i>
+                <span>Photo Gallery</span>
+            </button>
+            <button type="button" class="admin-nav-item admin-under-construction" data-page-name="Mass Times">
+                <i class="fa fa-calendar-alt"></i>
+                <span>Mass Times</span>
+            </button>
+        </nav>
+
+        <div class="admin-sidebar-footer">
+            <span class="admin-fleuron"><i class="fa fa-spa"></i></span>
+            <a href="{{ url_for('admin_logout') }}" class="admin-logout-link">
+                <i class="fa fa-sign-out-alt"></i>
+                <span>Log Out</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Admin Workspace -->
+    <div class="admin-main-panel">
+        <div class="admin-portal-header">
+            <div class="admin-portal-title-group">
+                <i class="fa fa-spa admin-header-fleuron"></i>
+                <div>
+                    <h1 class="admin-portal-title">Administrator Portal</h1>
+                    <p class="admin-portal-subtitle">Welcome, Administrator!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Overview View -->
+        <div class="admin-view active" id="admin-view-dashboard">
+            <div class="admin-cards-grid">
+                <!-- Newsletters Card -->
+                <div class="admin-feature-card">
+                    <div class="admin-card-icon">
+                        <i class="fa fa-newspaper"></i>
+                    </div>
+                    <h2 class="admin-card-title">Newsletters</h2>
+                    <p class="admin-card-desc">
+                        Upload new newsletters, edit past issues, and manage files.
+                    </p>
+                    <button type="button" class="admin-card-btn admin-under-construction" data-page-name="Newsletters">
+                        Manage Newsletters
+                    </button>
+                </div>
+
+                <!-- Photo Gallery Card -->
+                <div class="admin-feature-card">
+                    <div class="admin-card-icon">
+                        <i class="fa fa-images"></i>
+                    </div>
+                    <h2 class="admin-card-title">Photo Gallery</h2>
+                    <p class="admin-card-desc">
+                        Add, organize, and manage photos for the website.
+                    </p>
+                    <button type="button" class="admin-card-btn admin-under-construction" data-page-name="Photo Gallery">
+                        Manage Gallery
+                    </button>
+                </div>
+
+                <!-- Mass Times Card -->
+                <div class="admin-feature-card">
+                    <div class="admin-card-icon">
+                        <i class="fa fa-calendar-alt"></i>
+                    </div>
+                    <h2 class="admin-card-title">Mass Times</h2>
+                    <p class="admin-card-desc">
+                        Update Mass schedules, Confession times, and more.
+                    </p>
+                    <button type="button" class="admin-card-btn admin-under-construction" data-page-name="Mass Times">
+                        Edit Mass Times
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.admin-under-construction').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const pageName = btn.getAttribute('data-page-name') || 'Admin Section';
+            if (typeof window.openNoticeModal === 'function') {
+                window.openNoticeModal(pageName);
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

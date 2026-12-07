@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.pyo
+*.db-journal
+data/
+.env
+.vscode/
+talking points for resume.txt

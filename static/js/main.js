@@ -88,6 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
         noticeModalOverlay.classList.add('active');
         noticeModalOverlay.setAttribute('aria-hidden', 'false');
     }
+    window.openNoticeModal = openNoticeModal;
 
     function closeNoticeModal() {
         if (!noticeModalOverlay) return;
@@ -297,76 +298,136 @@ document.addEventListener('DOMContentLoaded', () => {
 
     setupSearchHighlightAndScroll();
 
-    // 5. Client-Side Geolocation & Daily Visit Telemetry (Abstract API with VPN Detection)
-    function setupClientVisitTelemetry() {
-        if (window.location.pathname.startsWith('/maps') || window.location.pathname.startsWith('/api')) {
-            return;
+    // 5. Admin Portal Footer Modal & Authentication
+    function setupAdminPortalModal() {
+        const openBtn = document.getElementById('open-admin-modal-btn');
+        if (!openBtn) return;
+
+        let modalOverlay = document.getElementById('admin-portal-modal-overlay');
+        if (!modalOverlay) {
+            modalOverlay = document.createElement('div');
+            modalOverlay.id = 'admin-portal-modal-overlay';
+            modalOverlay.className = 'modal-overlay';
+            modalOverlay.setAttribute('role', 'dialog');
+            modalOverlay.setAttribute('aria-modal', 'true');
+            modalOverlay.setAttribute('aria-hidden', 'true');
+
+            modalOverlay.innerHTML = `
+                <div class="admin-modal-box" id="admin-modal-box">
+                    <button type="button" class="modal-close-btn" id="admin-modal-close-btn" aria-label="Close admin modal">
+                        <i class="fa fa-times"></i>
+                    </button>
+                    <div class="modal-body-content">
+                        <div class="modal-icon-badge">
+                            <i class="fa fa-shield-alt"></i>
+                        </div>
+                        <h3 class="modal-heading">Admin Portal</h3>
+                        <p class="admin-modal-subtitle">Enter the administrator password to continue.</p>
+                        <form id="admin-portal-login-form" class="admin-modal-form" novalidate>
+                            <input
+                                type="password"
+                                id="admin-portal-password-input"
+                                class="admin-modal-input"
+                                placeholder="Password"
+                                autocomplete="current-password"
+                                aria-label="Admin Portal Password"
+                                required
+                            >
+                            <p id="admin-portal-error" class="admin-modal-error" hidden></p>
+                            <button type="submit" id="admin-portal-submit-btn" class="admin-modal-submit">
+                                Enter Portal
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modalOverlay);
         }
 
-        const todayStr = new Date().toISOString().slice(0, 10);
-        const lastPingDate = localStorage.getItem('olmc_visit_beacon_date');
+        const closeBtn = document.getElementById('admin-modal-close-btn');
+        const modalBox = document.getElementById('admin-modal-box');
+        const loginForm = document.getElementById('admin-portal-login-form');
+        const passwordInput = document.getElementById('admin-portal-password-input');
+        const errorLabel = document.getElementById('admin-portal-error');
+        const submitBtn = document.getElementById('admin-portal-submit-btn');
 
-        // Only query external geolocation once per day per client
-        if (lastPingDate === todayStr) {
-            return;
+        function openAdminModal() {
+            if (errorLabel) {
+                errorLabel.textContent = '';
+                errorLabel.hidden = true;
+            }
+            if (passwordInput) {
+                passwordInput.value = '';
+            }
+            modalOverlay.classList.add('active');
+            modalOverlay.setAttribute('aria-hidden', 'false');
+            setTimeout(() => passwordInput && passwordInput.focus(), 100);
         }
 
-        // 1. Fetch Abstract API Key and configuration from server
-        fetch('/api/get_abstract_config')
-            .then(res => res.json())
-            .then(config => {
-                const apiKey = config && config.abstract_api_key;
-                if (apiKey && apiKey.length >= 16) {
-                    // Query Abstract API with VPN & Proxy detection (20,000 requests/month free tier)
-                    return fetch(`https://ipgeolocation.abstractapi.com/v1/?api_key=${encodeURIComponent(apiKey)}`)
-                        .then(res => {
-                            if (!res.ok) throw new Error('Abstract API returned ' + res.status);
-                            return res.json();
-                        })
-                        .then(data => {
-                            if (data && (data.ip_address || data.city)) {
-                                const sec = data.security || {};
-                                const isVpn = Boolean(sec.is_vpn || sec.is_proxy || sec.is_tor || sec.is_relay);
-                                if (isVpn) {
-                                    console.log('Connection detected as VPN/Proxy. Logging flagged security telemetry.');
-                                }
-                                const conn = data.connection || {};
-                                const orgName = conn.autonomous_system_organization || conn.isp_name || 'Visitor Network';
-                                localStorage.setItem('olmc_visit_beacon_date', todayStr);
-                                return fetch('/api/log_visit', {
-                                    method: 'POST',
-                                    headers: { 'Content-Type': 'application/json' },
-                                    body: JSON.stringify({
-                                        ip: data.ip_address,
-                                        city: data.city,
-                                        region: data.region,
-                                        country: data.country,
-                                        postal: data.postal_code,
-                                        latitude: data.latitude,
-                                        longitude: data.longitude,
-                                        org: orgName,
-                                        is_vpn: isVpn ? 1 : 0,
-                                        page: window.location.pathname
-                                    })
-                                });
-                            }
-                        });
+        function closeAdminModal() {
+            modalOverlay.classList.remove('active');
+            modalOverlay.setAttribute('aria-hidden', 'true');
+        }
+
+        openBtn.addEventListener('click', openAdminModal);
+        closeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            closeAdminModal();
+        });
+        modalBox.addEventListener('click', (e) => e.stopPropagation());
+        modalOverlay.addEventListener('click', closeAdminModal);
+
+        if (passwordInput) {
+            passwordInput.addEventListener('input', () => {
+                if (errorLabel) {
+                    errorLabel.textContent = '';
+                    errorLabel.hidden = true;
                 }
-                throw new Error('Fallback to server IP intelligence');
-            })
-            .catch(() => {
-                // Fallback: Notify server directly to resolve IP intelligence with built-in proxy & datacenter detection
-                localStorage.setItem('olmc_visit_beacon_date', todayStr);
-                fetch('/api/log_visit', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        page: window.location.pathname
-                    })
-                }).catch(() => {});
             });
+        }
+
+        if (loginForm) {
+            loginForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const password = passwordInput ? passwordInput.value : '';
+                if (!password.trim()) {
+                    errorLabel.textContent = 'Please enter a password.';
+                    errorLabel.hidden = false;
+                    return;
+                }
+
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Verifying...';
+
+                try {
+                    const response = await fetch('/api/portal_login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ password })
+                    });
+                    const data = await response.json().catch(() => ({}));
+
+                    if (response.ok && data.status === 'ok') {
+                        window.location.href = data.redirect || '/admin';
+                        return;
+                    }
+
+                    errorLabel.textContent = data.message || 'Wrong password. Please try again.';
+                    errorLabel.hidden = false;
+                    if (passwordInput) {
+                        passwordInput.select();
+                    }
+                } catch (err) {
+                    errorLabel.textContent = 'Unable to reach server. Please try again.';
+                    errorLabel.hidden = false;
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Enter Portal';
+                }
+            });
+        }
     }
 
-    setupClientVisitTelemetry();
+    setupAdminPortalModal();
 });
 

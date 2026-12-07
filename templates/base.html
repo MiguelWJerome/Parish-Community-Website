@@ -25,9 +25,10 @@
 </head>
 <body class="{% block body_class %}{% endblock %}">
 
-    <!-- Top Hero Banner Image -->
+    <!-- Top Hero Banner Image (Responsive Desktop + Dedicated Mobile Artwork) -->
     <header class="hero-banner">
-        <img src="{{ url_for('static', filename='images/our_lady_banner_header.jpg') }}" alt="Our Lady of Mount Carmel Church Banner" class="hero-image">
+        <img src="{{ url_for('static', filename='images/our_lady_banner_header.jpg') }}" alt="Our Lady of Mount Carmel Church Banner" class="hero-image hero-image-desktop">
+        <img src="{{ url_for('static', filename='images/our_lady_banner_mobile.jpg') }}" alt="Our Lady of Mount Carmel Church Banner" class="hero-image hero-image-mobile">
         <div class="hero-overlay"></div>
     </header>
 
@@ -65,7 +66,12 @@
 
     <!-- Global Footer -->
     <footer class="footer">
-        <p>&copy; 2026 Our Lady of Mount Carmel Traditional Catholic Church. All rights reserved.</p>
+        <div class="footer-inner">
+            <p>&copy; 2026 Our Lady of Mount Carmel Traditional Catholic Church. All rights reserved.</p>
+            <button type="button" class="footer-admin-btn" id="open-admin-modal-btn">
+                <i class="fa fa-lock"></i> Admin Portal
+            </button>
+        </div>
     </footer>
 
     <!-- Main JavaScript for Navigation and Modal Notification -->
